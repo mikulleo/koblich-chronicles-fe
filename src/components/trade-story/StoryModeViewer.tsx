@@ -18,7 +18,7 @@ import {
   Minimize
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import Image from 'next/image'
+import { RemoteImage } from '@/components/ui/remote-image'
 import { MarketSurgeAttribution } from '@/components/charts/marketsurge-attribution'
 
 // Adjusted ChartData interface to allow for Media (image/annotatedImage)
@@ -397,7 +397,7 @@ export default function StoryModeViewer({ storyData, onClose }: StoryModeViewerP
             transition: isDragging ? 'none' : 'transform 0.2s ease-out'
           }}
         >
-          <Image 
+          <RemoteImage 
             ref={imageRef}
             src={imageUrl}
             alt="Chart"

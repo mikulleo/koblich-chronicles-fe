@@ -141,18 +141,8 @@ export function TradesTable() {
   
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold">Trade Log</h1>
-          <p className="text-muted-foreground mt-1">
-            Track and analyze your trading performance
-          </p>
-        </div>
-      </div>
-
       {/* Info Banner */}
-      <div className="bg-muted/40 p-3 rounded-md text-sm text-muted-foreground border-l-4 border-blue-400">
+      <div className="rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
         <div className="flex items-center gap-2">
           <span>💡</span>
           <span>

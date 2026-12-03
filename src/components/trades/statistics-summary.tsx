@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/tooltip";
 import { Badge } from "@/components/ui/badge";
 import { InfoIcon } from "lucide-react";
+import { TickUp } from "@/components/ui/motion";
 import { TradeStats, StatsMetadata } from "./trade-statistics";
 
 interface StatisticsCardProps {
@@ -85,8 +86,8 @@ function StatisticsCard({
               )}
             </h3>
           </div>
-          <div className={`text-2xl font-bold ${getColorClass()}`}>
-            {value}
+          <div className={`text-3xl font-bold tracking-[-0.03em] ${getColorClass()}`}>
+            <TickUp text={String(value)} />
           </div>
         </CardContent>
       </Card>

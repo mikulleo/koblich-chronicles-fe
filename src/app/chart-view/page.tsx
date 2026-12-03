@@ -25,14 +25,14 @@ export default async function ChartViewPage({ searchParams }: ChartViewPageProps
 
   if (!imageUrl) {
     return (
-      <div className="container mx-auto flex h-[60vh] items-center justify-center">
+      <div className="flex h-[60vh] items-center justify-center">
         <p className="text-muted-foreground">Chart image not available.</p>
       </div>
     )
   }
 
   return (
-    <div className="container mx-auto space-y-3 py-6">
+    <div className="space-y-3 py-6">
       {title && <h1 className="text-xl font-semibold">{title}</h1>}
 
       <div className="relative inline-block max-w-full overflow-hidden rounded-lg border bg-muted/30">

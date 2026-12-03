@@ -29,7 +29,7 @@ export default function MentalEdgeClient() {
   if (!user) return null
 
   return (
-    <div className="container mx-auto py-8 space-y-6">
+    <div className="py-8 space-y-6">
       <div className="space-y-2">
         <h1 className="text-3xl font-bold">Mental Edge</h1>
         <p className="text-muted-foreground">

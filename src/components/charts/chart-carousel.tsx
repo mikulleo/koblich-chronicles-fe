@@ -3,7 +3,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
-import Image from 'next/image'
+import { RemoteImage } from '@/components/ui/remote-image'
 import { ChevronLeft, ChevronRight, Calendar, Maximize2, Minimize2, ZoomIn, ZoomOut, Move, Ruler } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -483,7 +483,7 @@ export function ChartCarousel({ charts, onChartClick, onMeasurementSave }: Chart
                     cursor: imageCursorStyle,
                   }}
                 >
-                  <Image 
+                  <RemoteImage 
                     src={showAnnotated && currentChart.annotatedImageUrl ? currentChart.annotatedImageUrl : currentChart.url}
                     alt={currentChart.title}
                     fill

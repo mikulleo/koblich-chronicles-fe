@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:local": "bash -c 'set -a; [ -f .env.test.local ] && . ./.env.test.local; set +a; NEXT_PUBLIC_API_URL=http://localhost:3100/api exec next dev -p 3101'",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

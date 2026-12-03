@@ -1330,7 +1330,7 @@ export default function TradingGym() {
   return (
     <div
       data-theme="dark"
-      className="dark bg-background text-foreground -mx-4 md:-mx-6 -mt-4 md:-mt-6 -mb-4 min-h-[calc(100vh-4rem)]"
+      className="dark bg-background text-foreground min-h-[calc(100vh-3.5rem)]"
     >
       <div className="p-4 md:p-6">
         <AnimatePresence mode="wait">

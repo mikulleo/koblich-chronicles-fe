@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { Loader2 } from "lucide-react";
 import { TradesTabView } from "@/components/trades/trades-tab-view";
+import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
   title: "Trading Statistics | Koblich Chronicles",
@@ -10,11 +11,10 @@ export const metadata: Metadata = {
 
 export default function StatisticsPage() {
   return (
-    <div className="container mx-auto py-8">
-      <h1 className="text-3xl font-bold mb-6">Trading Statistics</h1>
-      <p className="text-muted-foreground mb-8">
+    <div>
+      <PageHeader eyebrow="The model book" title="Trading Statistics">
         View the trading performance metrics and trading strategy effectiveness analytics.
-      </p>
+      </PageHeader>
 
       <Suspense fallback={
         <div className="flex items-center justify-center py-12">

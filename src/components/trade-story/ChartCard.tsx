@@ -6,7 +6,7 @@ import { format, isValid } from 'date-fns'
 import { Button } from '@/components/ui/button'
 import { Eye, NotebookPen, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import Image from 'next/image'
+import { RemoteImage } from '@/components/ui/remote-image'
 import { Media } from '@/lib/types'
 import { MarketSurgeAttribution } from '@/components/charts/marketsurge-attribution'
 import { chartViewerUrl } from '@/lib/charts/chart-image-url'
@@ -112,7 +112,7 @@ export default function ChartCard({ chart, isSelected, onClick, onCompare, isCom
     >
       {/* thumbnail */}
       <div className="relative aspect-[4/3] flex-none overflow-hidden bg-muted">
-        <Image
+        <RemoteImage
           src={chart.annotatedImage?.url || chart.image.url}
           alt={`Chart from ${dateLabel || 'trade'}`}
           fill

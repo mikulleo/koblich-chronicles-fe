@@ -28,7 +28,7 @@ import {
   ChevronUp,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import Image from 'next/image'
+import { RemoteImage } from '@/components/ui/remote-image'
 import { MarketSurgeAttribution } from '@/components/charts/marketsurge-attribution'
 import { toast } from 'sonner'
 import { useAnalytics } from '@/hooks/use-analytics'
@@ -1935,7 +1935,7 @@ function ReplayInner({ tradeId, onClose, source = 'trade' }: TradeReplayPlayerPr
                   </div>
                 ) : latestChart ? (
                   <motion.div key={s(latestChart.id)} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="relative max-w-full max-h-full">
-                    <Image
+                    <RemoteImage
                       src={latestChart.annotatedUrl || latestChart.imageUrl}
                       alt="Trade chart"
                       width={1200}

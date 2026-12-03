@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { Loader2 } from "lucide-react";
 import { TickersShowcase } from "@/components/tickers/tickers-showcase";
+import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
   title: "Stock Tickers | Koblich Chronicles",
@@ -10,11 +11,10 @@ export const metadata: Metadata = {
 
 export default function TickersPage() {
   return (
-    <div className="container mx-auto py-8">
-      <h1 className="text-3xl font-bold mb-6">Stock Tickers</h1>
-      <p className="text-muted-foreground mb-8">
+    <div>
+      <PageHeader eyebrow="The model book" title="Stock Tickers">
         Browse all tickers in the library. View associated charts and trades for any ticker.
-      </p>
+      </PageHeader>
 
       <Suspense fallback={
         <div className="flex items-center justify-center py-12">

@@ -3,6 +3,7 @@ import { TagsStats } from "@/components/tags/tags-stats";
 import { Metadata } from "next";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tag, TrendingUp } from "lucide-react";
+import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
   title: "Chart Tags | Koblich Chronicles",
@@ -11,12 +12,12 @@ export const metadata: Metadata = {
 
 export default function TagsPage() {
   return (
-    <div className="container mx-auto py-8">
-      <h1 className="text-3xl font-bold mb-6">Chart Tags</h1>
-      <p className="text-muted-foreground mb-8">
+    <div>
+      <PageHeader eyebrow="The model book" title="Chart Tags">
         Select a tag to view related stock charts. Tags help to organize and discover
         patterns across different stocks and timeframes.
-      </p>
+      </PageHeader>
+
       
       <Tabs defaultValue="showcase" className="w-full">
         <TabsList>

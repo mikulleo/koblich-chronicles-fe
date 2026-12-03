@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import apiClient from '@/lib/api/client'
+import { MEDIA_ORIGIN } from '@/lib/charts/chart-image-url'
 
 /* ------------------------------------------------------------------ */
 /* Per-value type coercion helpers (NOT recursive)                     */
@@ -239,7 +240,7 @@ export function useTradeReplayData(tradeId: string, source: ReplaySource = 'trad
       }
 
       /* ── Extract charts (flat) ── */
-      const base = apiClient.defaults.baseURL?.split('/api')[0] ?? ''
+      const base = MEDIA_ORIGIN
       const absUrl = (url: string): string => {
         const u = str(url)
         return u.startsWith('http') ? u : base + u

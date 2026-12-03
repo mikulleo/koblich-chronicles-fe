@@ -26,7 +26,7 @@ export function TradesTabView({ defaultTab = "log" }: TradesTabViewProps) {
 
   return (
     <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
-      <TabsList className="grid w-full grid-cols-3">
+      <TabsList className="grid h-11 w-full max-w-2xl grid-cols-3">
         <TabsTrigger value="log" className="flex items-center gap-2">
           <ListFilter className="h-4 w-4" />
           Trades Log
@@ -41,10 +41,10 @@ export function TradesTabView({ defaultTab = "log" }: TradesTabViewProps) {
         </TabsTrigger>
       </TabsList>
 
-      <TabsContent value="log" className="mt-6">
+      <TabsContent value="log" className="mt-8">
         <div className="space-y-4">
           <div>
-            <h2 className="text-xl font-semibold mb-2">Trade Log</h2>
+            <h2 className="text-2xl font-semibold tracking-[-0.02em] mb-1.5">Trade Log</h2>
             <p className="text-muted-foreground text-sm mb-4">
               Complete history of all trades with detailed metrics and performance data.
             </p>
@@ -53,10 +53,10 @@ export function TradesTabView({ defaultTab = "log" }: TradesTabViewProps) {
         </div>
       </TabsContent>
 
-      <TabsContent value="exposure" className="mt-6">
+      <TabsContent value="exposure" className="mt-8">
         <div className="space-y-4">
           <div>
-            <h2 className="text-xl font-semibold mb-2">Position Exposure Management</h2>
+            <h2 className="text-2xl font-semibold tracking-[-0.02em] mb-1.5">Position Exposure Management</h2>
             <p className="text-muted-foreground text-sm mb-4">
               How much of your equity is deployed across open positions. Bucket 1 represents
               100% of your equity; the remaining buckets only start filling when trading on margin.
@@ -66,10 +66,10 @@ export function TradesTabView({ defaultTab = "log" }: TradesTabViewProps) {
         </div>
       </TabsContent>
 
-      <TabsContent value="statistics" className="mt-6">
+      <TabsContent value="statistics" className="mt-8">
         <div className="space-y-4">
           <div>
-            <h2 className="text-xl font-semibold mb-2">Trading Performance Analysis</h2>
+            <h2 className="text-2xl font-semibold tracking-[-0.02em] mb-1.5">Trading Performance Analysis</h2>
             <p className="text-muted-foreground text-sm mb-4">
               Comprehensive statistics and performance metrics for all completed and partial trades.
             </p>

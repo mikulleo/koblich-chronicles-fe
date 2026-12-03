@@ -299,10 +299,10 @@ export function TickersShowcase() {
               const isExpanded = expandedGroups.has(group);
               
               return (
-                <div key={group} className="border rounded-lg overflow-hidden">
+                <div key={group} className="overflow-hidden rounded-2xl border">
                   {/* Group header */}
                   <button
-                    className="w-full bg-muted/50 p-3 text-left font-medium flex items-center justify-between"
+                    className="flex w-full items-center justify-between bg-muted/60 px-5 py-3.5 text-left font-semibold transition-colors hover:bg-muted"
                     onClick={() => toggleGroup(group)}
                   >
                     <span>{group} ({tickers.length})</span>

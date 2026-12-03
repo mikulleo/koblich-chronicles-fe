@@ -10,20 +10,23 @@ import {
   Tag as TagIcon,
   ListFilter,
   Hash,
-  Dumbbell
+  Dumbbell,
+  Crown
 } from "lucide-react"
 import {
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub
+  SidebarMenuItem
 } from "@/components/ui/sidebar"
 import { Separator } from "@/components/ui/separator"
 import { useAnalytics } from "@/hooks/use-analytics"
+import { useMembershipVisible } from "@/lib/membership/use-membership"
 
 export default function SidebarNav() {
   const pathname = usePathname()
   const { trackNavClick } = useAnalytics()
+  // Hidden until the membership is switched on in the admin (admins always see it)
+  const { visible: membershipVisible } = useMembershipVisible()
 
   // page_view tells you where people land; nav_click tells you how they chose
   // to get there, which is what makes a path exploration legible.
@@ -110,6 +113,17 @@ export default function SidebarNav() {
             </SidebarMenuButton>
           </Link>
         </SidebarMenuItem>
+
+        {membershipVisible && (
+          <SidebarMenuItem>
+            <Link href="/membership" passHref onClick={navClick("Membership", "/membership")}>
+              <SidebarMenuButton isActive={pathname === "/membership" || pathname.startsWith("/membership/")} tooltip="Membership">
+                <Crown className="h-5 w-5" />
+                <span>Membership</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+        )}
       </SidebarMenu>
     </div>
   )

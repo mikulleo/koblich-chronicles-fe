@@ -8,6 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Search, SlidersHorizontal, Tag as TagIcon } from 'lucide-react';
+import { Reveal, TickUp } from '@/components/ui/motion';
 import {
   Tooltip,
   TooltipContent,
@@ -32,42 +33,28 @@ type TagCardProps = {
 };
 
 const TagCard: React.FC<TagCardProps> = ({ tag, onSelect }) => {
-  // Calculate size based on chart count
-  const getSize = (count: number = 0) => {
-    if (count > 20) return "lg";
-    if (count > 10) return "md";
-    return "sm";
-  };
-
-  const size = getSize(tag.actualChartCount);
-  const sizeClasses = {
-    sm: "w-32 h-32",
-    md: "w-40 h-40",
-    lg: "w-48 h-48",
-  };
-  
   return (
     <TooltipProvider>
       <Tooltip delayDuration={300}>
         <TooltipTrigger asChild>
           <button
             onClick={() => onSelect(tag.id)}
-            className={`${sizeClasses[size as keyof typeof sizeClasses]} rounded-lg p-4 flex flex-col items-center justify-center transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary`}
-            style={{
-              backgroundColor: `${tag.color}20`, // Use color with transparency
-              borderColor: tag.color,
-              borderWidth: '2px',
-              borderStyle: 'solid',
-            }}
+            className="card-lift group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-card p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <TagIcon 
-              style={{ color: tag.color }} 
-              className="mb-2 h-8 w-8" 
-            />
-            <span className="font-medium text-center">{tag.name}</span>
-            <span className="text-sm text-muted-foreground mt-1">
-              {tag.actualChartCount} {tag.actualChartCount === 1 ? 'chart' : 'charts'}
+            <span className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: tag.color }} />
+              {tag.actualChartCount === 1 ? 'chart' : 'charts'}
             </span>
+            <span className="mt-5 block text-4xl font-bold leading-none tracking-[-0.04em]">
+              <TickUp text={String(tag.actualChartCount)} />
+            </span>
+            <span className="mt-2 block font-semibold leading-snug">{tag.name}</span>
+            {/* the tag's colour draws in along the bottom edge on hover */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100"
+              style={{ backgroundColor: tag.color }}
+            />
           </button>
         </TooltipTrigger>
         <TooltipContent>
@@ -248,13 +235,11 @@ export function TagsShowcase() {
       
       {/* Tag cards display */}
       {filteredTags.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 justify-items-center">
-          {filteredTags.map((tag) => (
-            <TagCard
-              key={tag.id}
-              tag={tag}
-              onSelect={handleTagSelect}
-            />
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+          {filteredTags.map((tag, i) => (
+            <Reveal key={tag.id} delay={Math.min(i, 11) * 0.035} y={18} className="h-full">
+              <TagCard tag={tag} onSelect={handleTagSelect} />
+            </Reveal>
           ))}
         </div>
       ) : (

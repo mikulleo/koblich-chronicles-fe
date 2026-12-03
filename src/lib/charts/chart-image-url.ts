@@ -4,6 +4,15 @@ const API_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   'https://koblich-chronicles-be-production.up.railway.app/api'
 
+/**
+ * Where uploaded files (chart images) are loaded from. Normally the API server itself.
+ *
+ * A local backend has the database rows but not the image files, which live on the
+ * production volume — with `NEXT_PUBLIC_MEDIA_ORIGIN` set to the production backend,
+ * a frontend on a local backend still shows the charts.
+ */
+export const MEDIA_ORIGIN = (process.env.NEXT_PUBLIC_MEDIA_ORIGIN || API_URL.split('/api')[0]).replace(/\/$/, '')
+
 /** Hosts we are willing to render inside the chart viewer. */
 function allowedHosts(): string[] {
   const hosts = new Set<string>([
@@ -11,10 +20,12 @@ function allowedHosts(): string[] {
     'localhost:3000',
   ])
 
-  try {
-    hosts.add(new URL(API_URL).host)
-  } catch {
-    // Malformed env value — fall back to the defaults above.
+  for (const value of [API_URL, MEDIA_ORIGIN]) {
+    try {
+      hosts.add(new URL(value).host)
+    } catch {
+      // Malformed env value — fall back to the defaults above.
+    }
   }
 
   return [...hosts]
@@ -32,7 +43,7 @@ export function resolveChartImageUrl(src: string | null | undefined): string | n
   // Relative media paths always belong to the API host.
   const absolute = src.startsWith('http')
     ? src
-    : `${API_URL.split('/api')[0]}${src.startsWith('/') ? src : `/${src}`}`
+    : `${MEDIA_ORIGIN}${src.startsWith('/') ? src : `/${src}`}`
 
   let url: URL
   try {

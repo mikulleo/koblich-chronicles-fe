@@ -9,6 +9,7 @@ import { ChartFiltersComponent, ChartFilters } from './chart-filters'
 import { parseISO } from 'date-fns'
 import { Timeframe } from './chart-timeframe-selector'
 import apiClient from '@/lib/api/client'
+import { MEDIA_ORIGIN } from '@/lib/charts/chart-image-url'
 
 // Define the Tag interface according to your backend structure
 export interface Tag {
@@ -168,7 +169,7 @@ export function ChartGallery() {
             // If it's relative, it should come from the same API server
             const imageUrl = chart.image.url.startsWith('http') 
               ? chart.image.url 
-              : `${apiClient.defaults.baseURL?.split('/api')[0]}${chart.image.url}`;
+              : `${MEDIA_ORIGIN}${chart.image.url}`;
             
             // Handle annotated image if present
             let annotatedImageUrl: string | null = null;
@@ -176,12 +177,12 @@ export function ChartGallery() {
               if (typeof chart.annotatedImage === 'string') {
                 annotatedImageUrl = chart.annotatedImage.startsWith('http')
                   ? chart.annotatedImage
-                  : `${apiClient.defaults.baseURL?.split('/api')[0]}${chart.annotatedImage}`;
+                  : `${MEDIA_ORIGIN}${chart.annotatedImage}`;
               } else if (typeof chart.annotatedImage === 'object' && 'url' in chart.annotatedImage) {
                 const imgUrl = chart.annotatedImage.url;
                 annotatedImageUrl = imgUrl.startsWith('http')
                   ? imgUrl
-                  : `${apiClient.defaults.baseURL?.split('/api')[0]}${imgUrl}`;
+                  : `${MEDIA_ORIGIN}${imgUrl}`;
               }
             }
             

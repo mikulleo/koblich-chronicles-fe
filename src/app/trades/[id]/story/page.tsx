@@ -11,7 +11,7 @@ export default async function TradeStoryPage({
   const { id: tradeId } = await params
 
   return (
-    <div className="container mx-auto py-6">
+    <div className="py-6">
       <div className="mb-6">
         <Button asChild variant="ghost">
           <Link href="/trades">

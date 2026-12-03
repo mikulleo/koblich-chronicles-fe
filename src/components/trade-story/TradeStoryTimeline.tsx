@@ -22,10 +22,11 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import apiClient from '@/lib/api/client'
+import { MEDIA_ORIGIN } from '@/lib/charts/chart-image-url'
 import ChartCard, { CHART_CARD_HEIGHT } from './ChartCard'
 import EventStack, { EVENT_STACK_HEIGHT } from './EventStack'
 import StoryModeViewer from './StoryModeViewer'
-import Image from 'next/image'
+import { RemoteImage } from '@/components/ui/remote-image'
 import { Media, Ticker } from '@/lib/types'
 import { MarketSurgeAttribution } from '@/components/charts/marketsurge-attribution'
 import { chartViewerUrl } from '@/lib/charts/chart-image-url'
@@ -380,7 +381,7 @@ export default function TradeStoryTimeline({ tradeId }: TradeStoryTimelineProps)
       if (!d) throw new Error('Unexpected story payload')
 
       /* absolutise URLs */
-      const base = apiClient.defaults.baseURL?.split('/api')[0] ?? ''
+      const base = MEDIA_ORIGIN
       d.charts = d.charts.map((c: any) => ({
         ...c,
         image: {
@@ -832,7 +833,7 @@ export default function TradeStoryTimeline({ tradeId }: TradeStoryTimelineProps)
                   )
                 }
               >
-                <Image
+                <RemoteImage
                   src={selectedChart.annotatedImage?.url ?? selectedChart.image.url}
                   alt=""
                   fill
@@ -901,7 +902,7 @@ export default function TradeStoryTimeline({ tradeId }: TradeStoryTimelineProps)
                   {c ? (
                     <>
                       <div className="relative aspect-[4/3]">
-                        <Image
+                        <RemoteImage
                           src={c.annotatedImage?.url ?? c.image.url}
                           alt=""
                           fill
